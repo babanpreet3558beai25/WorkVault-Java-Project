@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account &middot; WorkVault</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app-body" data-page="account">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="content">
+      <header class="topbar" id="topbar"></header>
+      <div class="scrim" id="scrim"></div>
+      <main class="page">
+        <div class="page-head"><div><h1>My account</h1><p>Your profile and password.</p></div></div>
+        <div class="account-grid">
+          <div class="card card-pad" id="profile"></div>
+          <div class="card card-pad">
+            <h2>Change password</h2>
+            <div id="alert" class="alert" role="alert"></div>
+            <form id="pwForm">
+              <div class="field">
+                <label for="current">Current password</label>
+                <input class="input" id="current" name="current" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="field">
+                <label for="newPassword">New password</label>
+                <input class="input" id="newPassword" name="newPassword" type="password" minlength="8" autocomplete="new-password" required>
+                <span class="hint">Minimum 8 characters.</span>
+              </div>
+              <div class="field">
+                <label for="confirm">Confirm new password</label>
+                <input class="input" id="confirm" name="confirm" type="password" minlength="8" autocomplete="new-password" required>
+              </div>
+              <button class="btn" type="submit">Update password</button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

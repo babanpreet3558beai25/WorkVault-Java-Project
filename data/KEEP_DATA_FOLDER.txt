@@ -1,0 +1,1 @@
+WorkVault creates employees.csv, notes.csv and files.csv in this folder when you run the app.

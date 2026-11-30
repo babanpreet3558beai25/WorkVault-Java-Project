@@ -1,0 +1,36 @@
+/* WorkVault - login & registration pages */
+.auth { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; }
+
+.auth-brand {
+  position: relative; overflow: hidden; color: #fff; padding: 56px 60px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: radial-gradient(900px 500px at 10% -10%, #6d64ff 0%, transparent 60%),
+              radial-gradient(700px 500px at 100% 100%, #0d9488 0%, transparent 55%),
+              linear-gradient(160deg, #141a45, #0f1530);
+}
+.auth-brand::after {
+  content: ""; position: absolute; width: 420px; height: 420px; right: -140px; top: 38%;
+  border-radius: 50%; border: 60px solid rgba(255, 255, 255, .05);
+}
+.auth-brand h1 { font-size: 40px; line-height: 1.12; letter-spacing: -1px; max-width: 460px; margin-bottom: 16px; }
+.auth-brand .lead { color: #c7cbea; font-size: 16px; max-width: 460px; }
+.features { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 14px; position: relative; z-index: 1; }
+.features li { display: flex; gap: 12px; align-items: center; color: #dfe2f7; font-size: 15px; }
+.features .dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(255, 255, 255, .1); }
+.auth-brand small { color: #8f95c4; position: relative; z-index: 1; }
+
+.auth-panel { display: grid; place-items: center; padding: 40px 24px; background: var(--bg); }
+.auth-card {
+  width: min(430px, 100%); background: var(--surface); border-radius: 20px; padding: 36px;
+  box-shadow: var(--shadow); border: 1px solid var(--line);
+}
+.auth-card h2 { font-size: 26px; letter-spacing: -.4px; margin-bottom: 6px; }
+.auth-card .sub { color: var(--muted); margin-bottom: 26px; }
+.auth-card .switch { text-align: center; margin-top: 20px; color: var(--muted); font-size: 14px; }
+.mobile-brand { display: none; }
+
+@media (max-width: 900px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-brand { display: none; }
+  .mobile-brand { display: flex; align-items: center; gap: 10px; justify-content: center; font-weight: 800; font-size: 20px; margin-bottom: 22px; }
+}
