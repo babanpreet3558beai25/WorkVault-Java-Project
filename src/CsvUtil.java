@@ -62,3 +62,6 @@ public class CsvUtil {
         return parts;
     }
 }
+// git add.
+// git commit -m "idk" 
+// git push

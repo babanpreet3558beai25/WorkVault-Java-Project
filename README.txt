@@ -1,109 +1,71 @@
-# WorkVault - Java Console Project
+# WorkVault - Java Project
 
 **Project:** Personal Knowledge Base & Smart Notes Management System  
-**Technology:** Core Java (Java 8 or newer)  
-**Database:** No SQL / MySQL / MariaDB database is used.
+**Technology:** Core Java (JDK 8 or newer), HTML, CSS and JavaScript frontend  
+**Persistence:** Local CSV-style files (no JDBC/database configured)
 
-## What this starter project includes
+## Features
+- Employee registration and login with salted PBKDF2 password hashes.
+- Personal notes: create, view, update, delete, share and search.
+- Company knowledge notes and employee directory.
+- File metadata records (name, type, category and path).
+- ArrayList-based collection management and Stream-based filtering/sorting.
+- Local file persistence and CSV export.
+- Browser frontend served by the built-in Java HTTP server.
+- Input validation, exception handling and a project reports menu.
+- Concurrent HTTP request handling and concurrent read-only reporting.
 
-- Employee registration and login with password verification. Passwords are stored as salted PBKDF2 hashes, not plain text.
-- Change-password option after login.
-- Employee profile basics and Employee/Admin roles.
-- Personal notes: create, view, update, delete.
-- Company knowledge notes.
-- Note sharing with another registered employee.
-- Search by title, content, category and tags.
-- File records for Excel, code, PDF, documents and other files.
-- File handling using character streams and try-with-resources.
-- CSV-style local storage and CSV export.
+## Run the browser application
+**Windows:** double-click `run.bat`, or run it from Command Prompt.  
+**macOS/Linux:** run `sh run.sh` from this folder.
 
-## Important limitations of this first version
+Then open the localhost address printed in the terminal (normally `http://localhost:8080`). Stop the server with Ctrl+C.
 
-- This is a **console-based Java prototype**. HTML/CSS/JavaScript will be connected later.
-- `ArrayList` and other collections hold data while the program runs. This project also saves basic records to local CSV files in the `data` folder so data can be loaded again after restart.
-- File management currently stores file name, type, category and path. It does not preview or edit the contents of Excel, PDF or code files.
-- Login uses email and password. Passwords are hashed with a random salt using Java PBKDF2. This is a learning prototype, not production-grade authentication. Password input is visible while typing in the basic VS Code terminal interface.
-- Sharing and privacy are demonstration-level controls, not a secure multi-user company deployment.
-- JDBC and relational SQL are syllabus concepts only in this version. No JDBC driver, database server, Maven or external library is required.
+## Run the console application
+From this folder:
 
-## Requirements
+```bash
+javac -d out src/*.java
+java -cp out Main
+```
 
-- JDK 8 or newer.
-- VS Code is optional; any Java editor or terminal can run this project.
-- No Maven, Gradle, Tomcat, MySQL or MariaDB required.
+## Run the self-tests
 
-## Run in VS Code
+```bash
+javac -d out src/*.java
+java -cp out WorkVaultSelfTest
+```
 
-1. Extract the ZIP file.
-2. Open the extracted `WorkVault_Java_Project` folder in VS Code.
-3. Open Terminal > New Terminal.
-4. Check Java is installed:
+The included lightweight test suite currently checks eight validation, model and reporting behaviours. Expected result: `8 passed, 0 failed`.
 
-   ```bash
-   java -version
-   javac -version
-   ```
+## Data storage
+The app creates/uses `data/employees.csv`, `data/notes.csv` and `data/files.csv`. Keep the `data` folder if you want to retain local sample records. These are local text files, not relational database tables.
 
-5. Compile all source files:
+## Important design decision
+This project uses file-based persistence rather than JDBC. No SQL database, JDBC driver, Maven or external library is required. JDBC is documented as a possible future extension, not represented as an implemented feature.
 
-   **Windows PowerShell / Command Prompt**
-   ```bash
-   javac -d out src\*.java
-   ```
+## Project structure
+- `src/` - Java source code
+- `frontend/` - HTML, CSS and JavaScript UI
+- `data/` - local saved records
+- `documentation/` - Unit VI planning, architecture, data model, testing and viva notes
 
-   **macOS / Linux**
-   ```bash
-   javac -d out src/*.java
-   ```
-
-6. Run:
-
-   ```bash
-   java -cp out Main
-   ```
-
-You can also open `src/Main.java` and use the Run button if the Java Extension Pack is installed.
-
-## Password and account notes
-
-- Registration asks for a password and confirmation (minimum 8 characters).
-- The application stores a random salt and PBKDF2 password hash in `data/employees.csv`; it does not store the original password.
-- Login checks the entered password against the saved hash.
-- A Change password option is available after login.
-- If an old employee record exists without password fields, the first login prompts that employee to create a password.
-
-## Where is the data stored?
-
-When you run the application from the project folder, it creates/uses:
-
-- `data/employees.csv`
-- `data/notes.csv`
-- `data/files.csv`
-
-These files are local text files, not a relational database. Keep the `data` folder if you want to retain your saved sample records.
-
-## Suggested first test
-
-1. Register the first employee (this account gets the demo ADMIN role).
-2. Register another employee.
-3. Log in as the first employee.
-4. Create a personal note.
-5. Share the note with the second employee using their Employee ID.
-6. Log out and log in as the second employee to view the shared note.
-7. Use Change password from the employee menu whenever required.
-
-## Syllabus mapping
-
-| Syllabus area | Where demonstrated |
+## Unit VI syllabus coverage
+| Syllabus requirement | Project evidence |
 |---|---|
-| OOP, classes, objects, encapsulation | `Employee.java`, `Note.java`, `KnowledgeFile.java` |
-| Comparable | `Note implements Comparable<Note>` |
-| Character streams and resource handling | `FileStorage.java` |
-| CSV and collection import/export | `FileStorage.java`, `CsvUtil.java` |
-| JDBC / SQL concepts | Explain theoretically in viva; no database connection in this build |
+| Project planning and problem definition | `documentation/PROJECT_PLANNING.md` |
+| Use cases | `documentation/PROJECT_PLANNING.md` |
+| Class/package structure | `documentation/ARCHITECTURE_AND_DATA_FLOW.md` (flat default package retained for compatibility) |
+| Data model | `Employee.java`, `Note.java`, `KnowledgeFile.java` and architecture document |
+| Collection/persistence choice | `WorkVaultStore.java`, `FileStorage.java`; file persistence selected instead of JDBC |
+| Initial working module | Existing registration/login, notes and file-record modules |
+| Core implementation and integration | `Main.java`, `WebServer.java`, `WorkVaultStore.java` |
+| Collection-based logic | ArrayLists in `WorkVaultStore.java` |
+| File persistence | `FileStorage.java`, `CsvUtil.java` |
+| Stream-based reporting | `WorkVaultReports.java` and Main menu option 14 |
+| Concurrency | `WebServer.java` fixed thread pool; concurrent report in `WorkVaultReports.java` |
+| Validation and exception handling | `WorkVaultValidator.java`, `Main.java`, `WebServer.java`, `FileStorage.java` |
+| Testing and refinement | `WorkVaultSelfTest.java`, `documentation/TESTING_AND_VIVA.md` |
+| Documentation and viva | Files inside `documentation/` |
 
-The standalone demo menu/classes for Collection Framework and Threading have intentionally been removed from this app version, as requested. These topics can be demonstrated later only where they support real application features.
-
-## Note for the next development steps
-
-This ZIP is a simple working base, not the final polished submission. We can add syllabus topics and improve modules gradually after compiling and testing this version.
+See `documentation/` for the detailed project explanation and viva preparation.

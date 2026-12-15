@@ -33,7 +33,7 @@ public class Main {
                         + "\n3. Update my note\n4. Delete my note\n5. Share my note"
                         + "\n6. Search notes\n7. Add a file record\n8. View accessible file records"
                         + "\n9. Add company knowledge note\n10. Export all notes to CSV"
-                        + "\n11. View employee directory\n12. Change password\n13. Logout\n0. Exit");
+                        + "\n11. View employee directory\n12. Change password\n13. Logout\n14. View project reports\n0. Exit");
                 int choice = readInt("Choose: ");
                 switch (choice) {
                     case 1: createNote(false); break;
@@ -49,6 +49,7 @@ public class Main {
                     case 11: viewEmployees(); break;
                     case 12: changePassword(); break;
                     case 13: currentEmployee = null; System.out.println("Logged out."); break;
+                    case 14: viewProjectReports(); break;
                     case 0: running = false; break;
                     default: System.out.println("Please choose a valid option.");
                 }
@@ -61,17 +62,17 @@ public class Main {
     private static void register() {
         System.out.println("\n--- Employee Registration ---");
         String name = readText("Name: ");
-        String email = readText("Email: ");
+        String email;
+        try { email = WorkVaultValidator.email(readText("Email: ")); }
+        catch (IllegalArgumentException e) { System.out.println(e.getMessage()); return; }
         if (store.findEmployeeByEmail(email) != null) {
             System.out.println("An employee with this email already exists.");
             return;
         }
         String department = readText("Department: ");
         String password = readText("Create password (minimum 8 characters): ");
-        if (password.length() < 8) {
-            System.out.println("Password must contain at least 8 characters. Registration cancelled.");
-            return;
-        }
+        try { WorkVaultValidator.password(password); }
+        catch (IllegalArgumentException e) { System.out.println(e.getMessage() + " Registration cancelled."); return; }
         String confirmPassword = readText("Confirm password: ");
         if (!password.equals(confirmPassword)) {
             System.out.println("Passwords do not match. Registration cancelled.");
@@ -151,8 +152,12 @@ public class Main {
 
     private static void createNote(boolean companyKnowledge) {
         System.out.println(companyKnowledge ? "\n--- Add Company Knowledge ---" : "\n--- Create Personal Note ---");
-        String title = readText("Title: ");
-        String content = readText("Content: ");
+        String title;
+        String content;
+        try {
+            title = WorkVaultValidator.required(readText("Title: "), "Title");
+            content = WorkVaultValidator.required(readText("Content: "), "Content");
+        } catch (IllegalArgumentException e) { System.out.println(e.getMessage()); return; }
         String category = readText("Category (Work/Meeting/Technical/Process/Other): ");
         String tags = readText("Tags (comma separated): ");
         Note note = new Note(store.nextNoteId(), currentEmployee.getId(), title, content,
@@ -267,6 +272,12 @@ public class Main {
         } catch (Exception e) {
             System.out.println("Export failed: " + e.getMessage());
         }
+    }
+
+    private static void viewProjectReports() {
+        WorkVaultReports reports = new WorkVaultReports();
+        System.out.println(reports.createSummary(store.getEmployees(), store.getNotes(), store.getFiles()));
+        System.out.println(reports.createConcurrentSummary(store.getEmployees(), store.getNotes(), store.getFiles()));
     }
 
     private static void viewEmployees() {
