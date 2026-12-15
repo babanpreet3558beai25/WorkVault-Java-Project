@@ -34,7 +34,9 @@ public class PasswordUtil {
         if (salt == null || salt.isEmpty() || savedHash == null || savedHash.isEmpty()) return false;
         String enteredHash = hashPassword(enteredPassword, salt);
         return constantTimeEquals(enteredHash, savedHash);
+    
     }
+    // this is a commit
 
     private static boolean constantTimeEquals(String first, String second) {
         if (first == null || second == null) return false;
